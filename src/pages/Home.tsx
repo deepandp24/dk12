@@ -156,7 +156,7 @@ const Home = () => {
               <div className="bg-white rounded-sm border border-gray-200 hover:border-accent-500 transition-all flex flex-col h-full shadow-sm hover:shadow-md">
                 <div className="relative aspect-[16/10] bg-gray-100 border-b border-gray-200 overflow-hidden group">
                   <img 
-                    src={asset('/portfolio/Purple_Squad.png')} 
+                    src={asset('/portfolio/Purple_Squad.jpg')} 
                     alt="Purple Squad Platform Experience" 
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
@@ -222,7 +222,7 @@ const Home = () => {
               <div className="bg-white rounded-sm border border-gray-200 hover:border-accent-500 transition-all flex flex-col h-full shadow-sm hover:shadow-md">
                 <div className="relative aspect-[16/10] bg-gray-100 border-b border-gray-200 overflow-hidden group">
                   <img 
-                    src={asset('/portfolio/Organivaa.png')} 
+                    src={asset('/portfolio/Organivaa.jpg')} 
                     alt="Organivaa Natural Wellness Storefront" 
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
@@ -375,7 +375,7 @@ const Home = () => {
               <div>
                 <div className="relative aspect-[16/10] bg-gray-100 border-b border-gray-200 overflow-hidden">
                   <img 
-                    src={asset('/portfolio/LinkSync.png')} 
+                    src={asset('/portfolio/LinkSync.jpg')} 
                     alt="LinkSync - Bio-Link & Creator Hub" 
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                   />
@@ -426,7 +426,7 @@ const Home = () => {
               <div>
                 <div className="relative aspect-[16/10] bg-gray-100 border-b border-gray-200 overflow-hidden">
                   <img 
-                    src={asset('/portfolio/BillNow_DG Bill.png')} 
+                    src={asset('/portfolio/DG_Bill.jpg')} 
                     alt="BillNow / DG Bill - Billing & Inventory Software" 
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                   />
@@ -457,14 +457,12 @@ const Home = () => {
             {/* Product 3: DG Staff */}
             <div className="bg-white border border-gray-200 rounded-sm overflow-hidden flex flex-col justify-between hover:border-emerald-600 transition-colors shadow-xs group">
               <div>
-                <div className="relative aspect-[16/10] bg-gradient-to-br from-navy-900 to-navy-800 border-b border-gray-200 flex items-center justify-center p-6 text-center">
-                  <div className="space-y-1">
-                    <div className="w-10 h-10 rounded-sm bg-accent-600/20 text-accent-400 mx-auto flex items-center justify-center font-bold text-lg border border-accent-500/30">
-                      XS
-                    </div>
-                    <div className="text-xs font-bold text-white tracking-wide uppercase">DG Staff Console</div>
-                    <div className="text-[11px] text-gray-300">HRMS & Attendance Hub</div>
-                  </div>
+                <div className="relative aspect-[16/10] bg-gray-100 border-b border-gray-200 overflow-hidden">
+                  <img 
+                    src={asset('/portfolio/DG_Staff.jpg')} 
+                    alt="DG Staff - HRMS & Attendance Hub" 
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                  />
                   <div className="absolute top-2.5 left-2.5">
                     <span className="text-[11px] font-semibold px-2 py-0.5 rounded-sm bg-gray-800 text-amber-300 border border-gray-700 shadow-xs">
                       In Development
@@ -494,7 +492,7 @@ const Home = () => {
               <div>
                 <div className="relative aspect-[16/10] bg-gray-100 border-b border-gray-200 overflow-hidden">
                   <img 
-                    src={asset('/portfolio/Zylinn_AI.png')} 
+                    src={asset('/portfolio/Zylinn_AI.jpg')} 
                     alt="Zylinn AI - Multilingual AI Voice Agents" 
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                   />

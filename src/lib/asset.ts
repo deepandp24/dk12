@@ -2,6 +2,10 @@
  * Resolves static asset paths against runtime host / GitHub Pages subpath
  */
 export const asset = (path: string): string => {
+  if (/^https?:\/\//i.test(path)) {
+    return path;
+  }
+
   const cleanPath = path.startsWith('/') ? path.slice(1) : path;
   
   let base = '/';

@@ -2,6 +2,7 @@ import React from 'react';
 import { useParams, Navigate, Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { caseStudies } from '../../data/caseStudies';
+import { asset } from '../../lib/asset';
 import { ArrowLeft, ArrowRight, Layers, Calendar, MapPin, Tag, ExternalLink, CheckCircle2, Clock, Sparkles } from 'lucide-react';
 
 const CaseStudyDetail = () => {
@@ -54,7 +55,7 @@ const CaseStudyDetail = () => {
       <div className="relative min-h-[460px] bg-navy-900 flex items-center pt-28 pb-16 border-b-4 border-accent-500">
         <div 
           className="absolute inset-0 bg-cover bg-center opacity-20" 
-          style={{ backgroundImage: `url('${study.heroImage}')` }} 
+          style={{ backgroundImage: `url('${asset(study.heroImage)}')` }} 
         />
         <div className="absolute inset-0 bg-gradient-to-r from-navy-900 via-navy-900/90 to-navy-900/70" />
         
@@ -104,7 +105,7 @@ const CaseStudyDetail = () => {
             {/* Primary Showcase Visual */}
             <div className="rounded-sm overflow-hidden border border-gray-200 shadow-sm bg-gray-100 aspect-[16/9]">
               <img 
-                src={study.heroImage} 
+                src={asset(study.heroImage)} 
                 alt={`${study.clientName} Showcase Platform`} 
                 className="w-full h-full object-cover"
               />
@@ -207,7 +208,7 @@ const CaseStudyDetail = () => {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {study.gallery.map((imgUrl, i) => (
                     <div key={i} className="aspect-[16/10] bg-gray-100 rounded-sm overflow-hidden border border-gray-200">
-                      <img src={imgUrl} alt={`${study.clientName} preview ${i + 1}`} className="w-full h-full object-cover" />
+                      <img src={asset(imgUrl)} alt={`${study.clientName} preview ${i + 1}`} className="w-full h-full object-cover" />
                     </div>
                   ))}
                 </div>

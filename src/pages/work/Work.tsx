@@ -3,6 +3,7 @@ import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import { caseStudies } from '../../data/caseStudies';
 import FadeIn from '../../components/ui/FadeIn';
+import { asset } from '../../lib/asset';
 import { ArrowRight, ExternalLink, CheckCircle2, Clock, Sparkles } from 'lucide-react';
 
 type FilterCategory = 'all' | 'client' | 'product' | 'concept';
@@ -120,7 +121,7 @@ const Work = () => {
                 {/* Visual */}
                 <div className="relative aspect-[16/10] bg-gray-100 border-b border-gray-200 overflow-hidden group">
                   <img 
-                    src={cs.heroImage} 
+                    src={asset(cs.heroImage)} 
                     alt={cs.clientName} 
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" 
                   />

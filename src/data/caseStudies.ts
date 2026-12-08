@@ -41,7 +41,7 @@ export const caseStudies: CaseStudy[] = [
     services: ['Responsive Web Development', 'Service Discovery UX', 'Pricing Architecture', 'Frontend Engineering'],
     region: 'Chennai, India',
     liveUrl: 'https://purplesquad.in/',
-    heroImage: '/portfolio/Purple_Squad.png',
+    heroImage: '/portfolio/Purple_Squad.jpg',
     summary: 'A customer-facing web platform for a Chennai-based on-demand home services business, built to make category discovery effortless and pricing completely transparent.',
     challenge: 'Home service platforms frequently lose customers when service options are poorly organized and pricing requires tedious back-and-forth phone calls. Purple Squad needed a high-performance web experience that clearly showcases available maintenance categories (AC servicing, electrical, plumbing, deep cleaning) with upfront pricing and simple scheduling.',
     companyRole: 'DG Technix designed and developed the customer-facing website and service-booking journey, focusing on mobile responsiveness, transparent pricing matrices, and intuitive service taxonomy. (Backend CRM handoffs and technician dispatch operations are managed directly by Purple Squad’s operational team).',
@@ -64,7 +64,7 @@ export const caseStudies: CaseStudy[] = [
       { metric: 'Clarity', label: 'Upfront pricing tiers eliminating quote negotiation drop-offs.' }
     ],
     gallery: [
-      '/portfolio/Purple_Squad.png',
+      '/portfolio/Purple_Squad.jpg',
       'https://images.unsplash.com/photo-1558611848-73f7eb4001a1?auto=format&fit=crop&q=80'
     ],
     timeline: 'Completed & Live',
@@ -80,7 +80,7 @@ export const caseStudies: CaseStudy[] = [
     services: ['E-Commerce Storefront Development', 'Next.js Frontend Engineering', 'Product Catalog & Cart UX', 'Secure Payment Flow'],
     region: 'India / Global',
     liveUrl: 'https://organivaa.netlify.app/',
-    heroImage: '/portfolio/Organivaa.png',
+    heroImage: '/portfolio/Organivaa.jpg',
     summary: 'A clean, modern botanical e-commerce web platform engineered for Organivaa to showcase natural, Ayurvedic, and herbal wellness products with a serene user journey.',
     challenge: 'Ayurvedic and organic wellness brands require an online storefront that communicates pure natural ingredients, authentic herbal formulations, and chemical-free standards, while delivering a frictionless purchasing journey with instant mobile responsiveness.',
     companyRole: 'DG Technix designed the soothing botanical interface and engineered the high-performance e-commerce platform, implementing categorized wellness discovery, responsive product cards, cart state management, and direct order workflows.',
@@ -103,7 +103,7 @@ export const caseStudies: CaseStudy[] = [
       { metric: 'Brand Clarity', label: 'Articulates herbal wellness benefits through a serene botanical shopping journey.' }
     ],
     gallery: [
-      '/portfolio/Organivaa.png'
+      '/portfolio/Organivaa.jpg'
     ],
     timeline: 'Completed & Live',
     relatedCaseStudies: ['purple-squad', 'linksync', 'gad-growths']
@@ -154,7 +154,7 @@ export const caseStudies: CaseStudy[] = [
     industry: 'Digital Marketing & Growth Consulting',
     services: ['B2B Web Development', 'Positioning Strategy', 'Conversion Architecture', 'Responsive Design'],
     region: 'International / UAE Focus',
-    heroImage: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80',
+    heroImage: '/portfolio/GAD_Growths.jpg',
     summary: 'A conversion-focused B2B website presenting growth strategy, SEO, paid media, and CRM integration as one unified commercial growth engine.',
     challenge: 'Consulting agencies struggle when their website treats marketing services as isolated deliverables rather than a connected growth strategy. GAD Growths needed a website that articulates their holistic approach to enterprise acquisition and guides decision-makers directly toward booking discovery sessions.',
     companyRole: 'DG Technix developed the responsive B2B website, implementing clean visual typography, service pillar architecture, and an inquiry funnel aligned with international B2B buyer expectations.',
@@ -174,7 +174,7 @@ export const caseStudies: CaseStudy[] = [
       { metric: 'Clarity', label: 'Structured funnel guiding corporate decision-makers directly to discovery calls.' }
     ],
     gallery: [
-      'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80'
+      '/portfolio/GAD_Growths.jpg'
     ],
     timeline: 'Completed & Live',
     relatedCaseStudies: ['purple-squad', 'linksync']
@@ -193,7 +193,7 @@ export const caseStudies: CaseStudy[] = [
     services: ['In-House SaaS Product Engineering', 'Product Strategy', 'UI/UX Design', 'Cloud Hosting'],
     region: 'Global Product',
     liveUrl: 'https://linksynk.vercel.app/',
-    heroImage: '/portfolio/LinkSync.png',
+    heroImage: '/portfolio/LinkSync.jpg',
     summary: 'A lightweight bio-link SaaS MVP engineered by DG Technix to let creators, founders, and businesses consolidate links, customize themes, and collect visitor leads on a single fast page.',
     challenge: 'Standard link-in-bio services have become overloaded with bloated tracking scripts, slow loading times, and expensive paywalls for basic visual customization. DG Technix engineered LinkSync as an in-house product to provide a streamlined, high-speed alternative.',
     companyRole: 'DG Technix is the creator and owner of LinkSync. We handled end-to-end product architecture, UI/UX design, frontend development, and serverless hosting on Vercel.',
@@ -220,7 +220,7 @@ export const caseStudies: CaseStudy[] = [
       { metric: 'Performance', label: 'Near-instant page loads under mobile in-app browser webviews.' }
     ],
     gallery: [
-      '/portfolio/LinkSync.png'
+      '/portfolio/LinkSync.jpg'
     ],
     timeline: 'Live MVP / Active Iteration',
     relatedCaseStudies: ['dgbill', 'zylinn-ai', 'dgstaff']
@@ -234,7 +234,7 @@ export const caseStudies: CaseStudy[] = [
     industry: 'Financial Software / Billing & Inventory SaaS',
     services: ['In-House SaaS Product', 'Financial Software Architecture', 'Inventory Systems', 'GST Invoicing Engine'],
     region: 'India & Global MSMEs',
-    heroImage: '/portfolio/BillNow_DG Bill.png',
+    heroImage: '/portfolio/DG_Bill.jpg',
     summary: 'A simple and powerful billing and inventory management solution engineered by DG Technix for small and medium businesses to manage GST invoicing, stock levels, and sales analytics.',
     challenge: 'Small businesses often outgrow manual spreadsheets but cannot justify the steep learning curves and high monthly costs of enterprise ERP platforms. BillNow / DG Bill provides structured, predictable invoicing and stock control without administrative complexity.',
     companyRole: 'In-house product development. DG Technix architects the data schema, designs the UI/UX dashboard, and builds the invoice generation, inventory tracking, and calculation engine.',
@@ -262,7 +262,7 @@ export const caseStudies: CaseStudy[] = [
       { metric: 'Capabilities', label: 'GST invoicing, inventory control, and multi-device management in one unified portal.' }
     ],
     gallery: [
-      '/portfolio/BillNow_DG Bill.png'
+      '/portfolio/DG_Bill.jpg'
     ],
     timeline: 'Product Beta in Development',
     relatedCaseStudies: ['linksync', 'zylinn-ai', 'dgstaff']
@@ -276,7 +276,7 @@ export const caseStudies: CaseStudy[] = [
     industry: 'HRTech / Internal Management Software',
     services: ['In-House Product Engineering', 'Workflow Automation', 'Role-Based Access Control', 'UI/UX Design'],
     region: 'Internal / Multi-Market',
-    heroImage: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&q=80',
+    heroImage: '/portfolio/DG_Staff.jpg',
     summary: 'A modular HRMS and employee management platform engineered to streamline employee directories, leave requests, attendance tracking, and internal team operations.',
     challenge: 'Early-stage and growing companies often coordinate leave, attendance, and team directories across informal chat apps and spreadsheets, leading to scheduling conflicts and lost records. DG Technix is engineering DG Staff to provide a centralized internal console.',
     companyRole: 'DG Technix is designing and building DG Staff as a proprietary internal tool and upcoming SaaS platform for agile teams.',
@@ -302,7 +302,7 @@ export const caseStudies: CaseStudy[] = [
       { metric: 'Design', label: 'Clean, role-based dashboard interface reducing administrative overhead.' }
     ],
     gallery: [
-      'https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&q=80'
+      '/portfolio/DG_Staff.jpg'
     ],
     timeline: 'Product in Active Development',
     relatedCaseStudies: ['dgbill', 'zylinn-ai']
@@ -316,7 +316,7 @@ export const caseStudies: CaseStudy[] = [
     industry: 'Multilingual AI Voice Agents & Conversational AI',
     services: ['AI Voice Agent Development', 'Conversational AI Architecture', 'Telephony & WebRTC Integration', 'CRM & WhatsApp Automation'],
     region: 'Global / Multi-Language',
-    heroImage: '/portfolio/Zylinn_AI.png',
+    heroImage: '/portfolio/Zylinn_AI.jpg',
     summary: 'AI-powered multilingual voice agents engineered by DG Technix for automated customer support, lead qualification, appointments, and business automation.',
     challenge: 'Businesses lose qualified leads and face mounting customer support costs when constrained by standard office hours and manual call agents. Traditional phone trees (IVRs) frustrate users with rigid menus. Zylinn AI delivers conversational voice agents capable of understanding natural speech, regional accents, and business context.',
     companyRole: 'DG Technix is architecting and building Zylinn AI as an in-house voice intelligence product, developing real-time audio pipelines, multilingual language understanding, CRM webhooks, and analytics dashboards.',
@@ -345,7 +345,7 @@ export const caseStudies: CaseStudy[] = [
       { metric: 'Automation', label: 'Direct post-call sync to CRM pipelines and WhatsApp confirmation triggers.' }
     ],
     gallery: [
-      '/portfolio/Zylinn_AI.png'
+      '/portfolio/Zylinn_AI.jpg'
     ],
     timeline: 'Active Beta Iteration',
     relatedCaseStudies: ['dgbill', 'linksync']
