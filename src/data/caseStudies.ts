@@ -68,7 +68,7 @@ export const caseStudies: CaseStudy[] = [
       'https://images.unsplash.com/photo-1558611848-73f7eb4001a1?auto=format&fit=crop&q=80'
     ],
     timeline: 'Completed & Live',
-    relatedCaseStudies: ['organivaa', 'grf-growths', 'gad-growths']
+    relatedCaseStudies: ['organivaa', 'gad-growths']
   },
   {
     slug: 'organivaa',
@@ -107,43 +107,6 @@ export const caseStudies: CaseStudy[] = [
     ],
     timeline: 'Completed & Live',
     relatedCaseStudies: ['purple-squad', 'linksync', 'gad-growths']
-  },
-  {
-    slug: 'grf-growths',
-    category: 'client',
-    categoryLabel: 'Client Project',
-    status: 'Live Client Delivery',
-    clientName: 'GRF Growths',
-    industry: 'Poultry & Agriculture',
-    services: ['Web Design & Development', 'Breed & Product Catalogue', 'Mobile Optimization', 'Enquiry Funnels'],
-    region: 'Tamil Nadu, India',
-    liveUrl: 'https://grfgrowths.netlify.app/',
-    heroImage: 'https://images.unsplash.com/photo-1516253593875-bd7ba052fbc5?auto=format&fit=crop&q=80',
-    summary: 'A dedicated web presentation and breed catalogue for an agricultural and poultry enterprise, engineered to establish professional credibility and drive commercial enquiries.',
-    challenge: 'Agricultural producers often rely on word-of-mouth and fragmented messaging to sell livestock and farm produce. GRF Growths needed an accessible, professional digital profile to showcase their poultry breeds, farm hygiene standards, and supply capabilities to regional commercial buyers and partners.',
-    companyRole: 'End-to-end design and frontend development. DG Technix structured the digital narrative, built the responsive product catalogue, and integrated direct telephone and WhatsApp contact points for fast customer enquiry response.',
-    approach: [
-      { title: 'Information Hierarchy', description: 'Structured the site to guide potential commercial buyers through farm standards, available breeds, and supply specifications.' },
-      { title: 'Product & Breed Presentation', description: 'Created clean visual cards highlighting livestock health, feed quality, and ordering information.' },
-      { title: 'Direct Contact Integration', description: 'Placed accessible click-to-WhatsApp and phone enquiry channels prominently to meet the communication preferences of agricultural buyers.' },
-      { title: 'Lightweight Static Engineering', description: 'Engineered a lightweight static site bundle that loads near-instantly even on low-bandwidth rural mobile networks.' }
-    ],
-    techStack: ['React', 'TypeScript', 'Tailwind CSS', 'Vite'],
-    featuresDelivered: [
-      'Comprehensive breed and livestock inventory presentation',
-      'Operational hygiene and farm standards documentation section',
-      'Click-to-chat WhatsApp enquiry buttons for immediate commercial discussions',
-      'High-contrast, mobile-friendly interface tested across low-end mobile devices'
-    ],
-    results: [
-      { metric: 'Credibility', label: 'Replaced informal word-of-mouth with a verified digital brand presence.' },
-      { metric: 'Accessibility', label: 'Sub-second mobile loading across rural 3G/4G network conditions.' }
-    ],
-    gallery: [
-      'https://images.unsplash.com/photo-1535090467336-9501f96eef89?auto=format&fit=crop&q=80'
-    ],
-    timeline: 'Completed & Live',
-    relatedCaseStudies: ['purple-squad', 'gad-growths']
   },
   {
     slug: 'gad-growths',

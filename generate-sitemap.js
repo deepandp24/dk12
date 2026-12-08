@@ -45,7 +45,6 @@ const staticRoutes = [
 const caseStudies = [
   'purple-squad',
   'organivaa',
-  'grf-growths',
   'gad-growths',
   'linksync',
   'dgbill',

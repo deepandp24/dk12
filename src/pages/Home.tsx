@@ -283,13 +283,13 @@ const Home = () => {
               </div>
             </FadeIn>
 
-            {/* Project 3: GRF Growths */}
+            {/* Project 3: GAD Growths */}
             <FadeIn delay={0.15}>
               <div className="bg-white rounded-sm border border-gray-200 hover:border-accent-500 transition-all flex flex-col h-full shadow-sm hover:shadow-md">
                 <div className="relative aspect-[16/10] bg-gray-100 border-b border-gray-200 overflow-hidden group">
                   <img 
-                    src="https://images.unsplash.com/photo-1516253593875-bd7ba052fbc5?auto=format&fit=crop&w=1200&q=80" 
-                    alt="GRF Growths Agricultural Platform" 
+                    src={asset('/portfolio/GAD_Growths.jpg')} 
+                    alt="GAD Growths Brand Performance & Digital Platform" 
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                   <div className="absolute top-4 left-4 flex gap-2">
@@ -297,30 +297,21 @@ const Home = () => {
                       Live Client Delivery
                     </span>
                   </div>
-                  <a 
-                    href="https://grfgrowths.netlify.app/" 
-                    target="_blank" 
-                    rel="noopener noreferrer" 
-                    className="absolute top-4 right-4 bg-navy-900/90 hover:bg-navy-900 text-white text-xs px-2.5 py-1 rounded-sm shadow-md flex items-center gap-1 backdrop-blur-xs transition-colors"
-                  >
-                    <span>grfgrowths.netlify.app</span>
-                    <ExternalLink className="w-3 h-3" />
-                  </a>
                 </div>
 
                 <div className="p-8 flex flex-col flex-grow">
                   <div className="text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">
-                    Poultry & Agriculture • Tamil Nadu, India
+                    Digital Marketing & Brand Performance • International
                   </div>
                   <h3 className="text-2xl font-bold text-navy-900 mb-3">
-                    GRF Growths Farm & Breed Portal
+                    GAD Growths
                   </h3>
                   <div className="space-y-3 mb-6 text-sm text-gray-600 leading-relaxed flex-grow">
                     <p>
-                      <strong className="text-gray-900">Problem:</strong> Agricultural producers often struggle to present livestock health, standards, and catalogue options professionally to commercial buyers.
+                      <strong className="text-gray-900">Problem:</strong> Businesses often struggle when websites and marketing channels operate in silos rather than as one unified brand performance and enquiry engine.
                     </p>
                     <p>
-                      <strong className="text-gray-900">Solution:</strong> Designed and engineered a lightweight, mobile-first breed catalogue and farm standards portal with direct WhatsApp commercial enquiry funnels.
+                      <strong className="text-gray-900">Solution:</strong> Engineered a conversion-focused website and digital brand experience connecting positioning, paid media, and direct enquiry channels.
                     </p>
                   </div>
 
@@ -333,17 +324,10 @@ const Home = () => {
                   </div>
 
                   <div className="pt-4 border-t border-gray-100 flex items-center justify-between mt-auto">
-                    <Link to="/work/grf-growths" className="text-accent-600 font-semibold text-sm hover:text-accent-700 inline-flex items-center">
+                    <Link to="/work/gad-growths" className="text-accent-600 font-semibold text-sm hover:text-accent-700 inline-flex items-center">
                       Case Study Details <ArrowRight className="w-4 h-4 ml-1.5" />
                     </Link>
-                    <a 
-                      href="https://grfgrowths.netlify.app/" 
-                      target="_blank" 
-                      rel="noopener noreferrer" 
-                      className="text-xs text-gray-600 hover:text-accent-600 inline-flex items-center font-medium"
-                    >
-                      Visit Live Site <ExternalLink className="w-3 h-3 ml-1" />
-                    </a>
+                    <span className="text-xs text-gray-500 font-medium">Completed & Live</span>
                   </div>
                 </div>
               </div>
@@ -819,7 +803,7 @@ const Home = () => {
             </div>
           </div>
 
-          {/* Client Logos (Verified only: Purple Squad, GRF Growths, GAD Growths - No DG Bill/BillNow) */}
+          {/* Client Logos (Verified only: Purple Squad, GAD Growths, Organivaa - No DG Bill/BillNow) */}
           <div className="text-center">
             <p className="text-xs font-bold text-gray-500 uppercase tracking-widest mb-8">
               Verified Client Collaborations
@@ -833,18 +817,6 @@ const Home = () => {
                 title="Purple Squad"
               >
                 <img src={asset('/purplesquad.png')} alt="Purple Squad" className="h-9 md:h-10 w-auto object-contain" />
-              </a>
-
-              <a 
-                href="https://grfgrowths.netlify.app/" 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="flex items-center justify-center p-4 bg-white border border-gray-200 rounded-sm hover:border-accent-500 transition-colors shadow-xs"
-                title="GRF Growths"
-              >
-                <span className="text-base font-heading font-bold text-navy-900 tracking-tight">
-                  GRF <span className="text-accent-600">Growths</span>
-                </span>
               </a>
 
               <div 
