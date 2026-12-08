@@ -1,5 +1,6 @@
 import React from 'react';
 import { Helmet } from 'react-helmet-async';
+import { motion } from 'framer-motion';
 import { 
   ArrowRight, 
   ExternalLink, 
@@ -26,7 +27,26 @@ import {
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import FadeIn from '../components/ui/FadeIn';
+import SocialLinks from '../components/ui/SocialLinks';
 import { asset } from '../lib/asset';
+
+const MARQUEE_ITEMS = [
+  'Custom Web Apps & SaaS',
+  'Meta & Google Ads',
+  'GPT & LinkedIn ABM',
+  'Social Media Handling',
+  'Brand Identity Systems',
+  'AI Voice Agents',
+  'API & Cloud Architecture',
+  'E-Commerce Storefronts',
+];
+
+const HERO_PILLARS = [
+  { label: 'Product Engineering & SaaS', tag: 'React • Node • Cloud', pct: '96%' },
+  { label: 'Performance Ads (Meta, Google, GPT)', tag: 'High-ROAS Funnels', pct: '92%' },
+  { label: 'Brand Identity & Social Growth', tag: 'Content • Reels • Design', pct: '94%' },
+  { label: 'AI Automation & Voice Agents', tag: 'Zylinn AI • Workflows', pct: '90%' },
+];
 
 const Home = () => {
   return (
@@ -42,42 +62,176 @@ const Home = () => {
       {/* =========================================================================
           SECTION 1: HERO
           ========================================================================= */}
-      <section className="bg-navy-900 text-white pt-32 pb-24 md:pt-40 md:pb-32 border-b-4 border-accent-500 relative overflow-hidden">
+      <section className="bg-navy-900 text-white pt-32 pb-20 md:pt-36 md:pb-28 border-b-4 border-accent-500 relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-[#0A0A0A] via-[#121212] to-[#0A0A0A] opacity-95" />
-        {/* Soft branded background glow and oversized G mark per Brand Guidelines */}
-        <div className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-1/4 w-[450px] h-[450px] md:w-[650px] md:h-[650px] bg-gradient-to-br from-[#FF8F1C]/15 to-[#FD4A00]/5 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute -right-16 -bottom-16 opacity-5 pointer-events-none select-none">
+        {/* Subtle animated engineering grid */}
+        <div
+          className="absolute inset-0 opacity-[0.06] pointer-events-none"
+          style={{
+            backgroundImage: 'linear-gradient(to right, #ffffff 1px, transparent 1px), linear-gradient(to bottom, #ffffff 1px, transparent 1px)',
+            backgroundSize: '48px 48px',
+          }}
+        />
+        {/* Soft animated branded background glow */}
+        <motion.div
+          animate={{ scale: [1, 1.12, 1], opacity: [0.65, 0.95, 0.65] }}
+          transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
+          className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-1/4 w-[450px] h-[450px] md:w-[650px] md:h-[650px] bg-gradient-to-br from-[#FF8F1C]/20 to-[#FD4A00]/5 rounded-full blur-3xl pointer-events-none"
+        />
+        <motion.div
+          animate={{ y: [-12, 12, -12], rotate: [0, 3, 0] }}
+          transition={{ duration: 12, repeat: Infinity, ease: 'easeInOut' }}
+          className="absolute -right-16 -bottom-16 opacity-5 pointer-events-none select-none"
+        >
           <img src={asset('/icon-white.svg')} alt="" className="w-96 md:w-[480px] h-auto" />
-        </div>
+        </motion.div>
+
         <div className="container mx-auto px-4 max-w-6xl relative z-10">
-          <div className="max-w-4xl">
-            <span className="text-accent-400 font-bold tracking-widest uppercase text-xs md:text-sm mb-4 inline-flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-accent-500 animate-pulse" />
-              Digital • Marketing • Technology
-            </span>
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-heading font-extrabold mb-6 leading-tight tracking-tight">
-              Engineering Solutions Built Around Your Business.
-            </h1>
-            <p className="text-lg md:text-xl text-gray-300 mb-10 leading-relaxed max-w-3xl font-normal">
-              DG Technix designs and develops business websites, e-commerce platforms, and custom software that help businesses improve operations, drive conversions, and turn ideas into practical digital products.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4">
-              <Link 
-                to="/contact" 
-                className="btn btn-primary text-base font-semibold px-8 py-4 inline-flex items-center justify-center shadow-lg"
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <div className="lg:col-span-7">
+              <motion.span
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.45 }}
+                className="text-accent-400 font-bold tracking-widest uppercase text-xs md:text-sm mb-4 inline-flex items-center gap-2"
               >
-                Discuss Your Project <ArrowRight className="w-5 h-5 ml-2" />
-              </Link>
-              <Link 
-                to="/work" 
-                className="inline-flex items-center justify-center font-semibold text-white border border-neutral-700 hover:border-neutral-500 hover:bg-neutral-800 transition-colors px-8 py-4 rounded-sm"
+                <span className="w-2 h-2 rounded-full bg-accent-500 animate-pulse" />
+                Digital • Marketing • Technology
+              </motion.span>
+              <motion.h1
+                initial={{ opacity: 0, y: 18 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.55, delay: 0.08 }}
+                className="text-4xl md:text-5xl lg:text-6xl font-heading font-extrabold mb-6 leading-tight tracking-tight"
               >
-                Explore Our Work
-              </Link>
+                Engineering Solutions{' '}
+                <span className="text-gradient-orange">Built Around Your Business.</span>
+              </motion.h1>
+              <motion.p
+                initial={{ opacity: 0, y: 18 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.55, delay: 0.16 }}
+                className="text-lg md:text-xl text-gray-300 mb-9 leading-relaxed max-w-2xl font-normal"
+              >
+                DG Technix designs and develops business websites, e-commerce platforms, performance marketing funnels, and custom software that help businesses scale with measurable execution.
+              </motion.p>
+              <motion.div
+                initial={{ opacity: 0, y: 18 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.55, delay: 0.24 }}
+                className="flex flex-col sm:flex-row gap-4 mb-8"
+              >
+                <Link 
+                  to="/contact" 
+                  className="btn btn-primary text-base font-semibold px-8 py-4 inline-flex items-center justify-center shadow-lg group"
+                >
+                  Discuss Your Project <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
+                </Link>
+                <Link 
+                  to="/work" 
+                  className="inline-flex items-center justify-center font-semibold text-white border border-neutral-700 hover:border-accent-500 hover:bg-neutral-800/80 transition-all px-8 py-4 rounded-sm"
+                >
+                  Explore Our Work
+                </Link>
+              </motion.div>
+
+              <motion.div
+                initial={{ opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: 0.32 }}
+                className="flex flex-wrap items-center gap-3"
+              >
+                <span className="text-xs font-semibold uppercase tracking-widest text-gray-400">
+                  Follow Us:
+                </span>
+                <SocialLinks variant="pills" />
+              </motion.div>
             </div>
+
+            {/* Interactive Animated Studio Overview Card */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.96, y: 20 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              transition={{ duration: 0.65, delay: 0.2 }}
+              className="lg:col-span-5"
+            >
+              <motion.div
+                animate={{ y: [-5, 5, -5] }}
+                transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
+                className="relative bg-navy-800/80 backdrop-blur-md border border-white/10 rounded-sm p-6 md:p-7 shadow-2xl overflow-hidden"
+              >
+                <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#FF8F1C] via-[#FF6A00] to-[#FD4A00]" />
+                <div className="flex items-center justify-between mb-6 pb-4 border-b border-white/10">
+                  <div className="flex items-center gap-2.5">
+                    <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse" />
+                    <span className="text-xs font-bold uppercase tracking-widest text-gray-200">
+                      Execution & Growth Engine
+                    </span>
+                  </div>
+                  <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-sm bg-accent-500/20 text-accent-400 border border-accent-500/30">
+                    24–48h Scope
+                  </span>
+                </div>
+
+                <div className="space-y-4">
+                  {HERO_PILLARS.map((item, idx) => (
+                    <motion.div
+                      key={item.label}
+                      initial={{ opacity: 0, x: 14 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ duration: 0.45, delay: 0.35 + idx * 0.1 }}
+                      whileHover={{ x: 4 }}
+                      className="p-3.5 rounded-sm bg-white/[0.03] border border-white/10 hover:border-accent-500/50 transition-colors"
+                    >
+                      <div className="flex items-center justify-between mb-1.5">
+                        <span className="text-sm font-semibold text-white">{item.label}</span>
+                        <span className="text-[11px] font-medium text-accent-400">{item.tag}</span>
+                      </div>
+                      <div className="w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
+                        <motion.div
+                          initial={{ width: 0 }}
+                          animate={{ width: item.pct }}
+                          transition={{ duration: 1, delay: 0.5 + idx * 0.12, ease: 'easeOut' }}
+                          className="h-full bg-gradient-to-r from-[#FF8F1C] to-[#FD4A00] rounded-full"
+                        />
+                      </div>
+                    </motion.div>
+                  ))}
+                </div>
+
+                <div className="mt-6 pt-4 border-t border-white/10 grid grid-cols-3 gap-3 text-center">
+                  <div>
+                    <div className="text-base font-extrabold text-white">100%</div>
+                    <div className="text-[11px] text-gray-400">IP Ownership</div>
+                  </div>
+                  <div>
+                    <div className="text-base font-extrabold text-accent-400">4+ Regions</div>
+                    <div className="text-[11px] text-gray-400">Global Overlap</div>
+                  </div>
+                  <div>
+                    <div className="text-base font-extrabold text-white">Direct</div>
+                    <div className="text-[11px] text-gray-400">Engineer Access</div>
+                  </div>
+                </div>
+              </motion.div>
+            </motion.div>
           </div>
         </div>
       </section>
+
+      {/* =========================================================================
+          ANIMATED CAPABILITIES MARQUEE STRIP
+          ========================================================================= */}
+      <div className="bg-navy-800 text-gray-200 border-b border-neutral-800 py-3.5 overflow-hidden select-none">
+        <div className="flex w-max animate-marquee-seamless">
+          {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map((item, index) => (
+            <div key={index} className="inline-flex items-center mx-6 text-xs md:text-sm font-semibold tracking-wide whitespace-nowrap">
+              <span className="w-1.5 h-1.5 rounded-full bg-accent-500 mr-3" />
+              <span>{item}</span>
+            </div>
+          ))}
+        </div>
+      </div>
 
       {/* =========================================================================
           SECTION 2: CAPABILITIES & WORKING PRINCIPLES
@@ -85,45 +239,53 @@ const Home = () => {
       <section className="py-14 bg-gray-50 border-b border-gray-200">
         <div className="container mx-auto px-4 max-w-6xl">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-            <div className="flex items-start space-x-4">
-              <div className="w-12 h-12 rounded-sm bg-blue-50 border border-blue-100 flex items-center justify-center text-blue-700 flex-shrink-0">
-                <Code className="w-6 h-6" />
+            <FadeIn delay={0.05}>
+              <div className="flex items-start space-x-4 p-3 rounded-sm hover:bg-white hover:shadow-sm transition-all duration-300 group">
+                <div className="w-12 h-12 rounded-sm bg-blue-50 border border-blue-100 flex items-center justify-center text-blue-700 flex-shrink-0 group-hover:scale-110 transition-transform duration-300">
+                  <Code className="w-6 h-6" />
+                </div>
+                <div>
+                  <h3 className="text-base font-bold text-navy-900 mb-1">Custom Software & Web</h3>
+                  <p className="text-sm text-gray-600 leading-relaxed">High-performance platforms tailored to business workflows.</p>
+                </div>
               </div>
-              <div>
-                <h3 className="text-base font-bold text-navy-900 mb-1">Custom Software & Web</h3>
-                <p className="text-sm text-gray-600 leading-relaxed">High-performance platforms tailored to business workflows.</p>
-              </div>
-            </div>
+            </FadeIn>
 
-            <div className="flex items-start space-x-4">
-              <div className="w-12 h-12 rounded-sm bg-orange-50 border border-orange-100 flex items-center justify-center text-accent-500 flex-shrink-0">
-                <Megaphone className="w-6 h-6" />
+            <FadeIn delay={0.12}>
+              <div className="flex items-start space-x-4 p-3 rounded-sm hover:bg-white hover:shadow-sm transition-all duration-300 group">
+                <div className="w-12 h-12 rounded-sm bg-orange-50 border border-orange-100 flex items-center justify-center text-accent-500 flex-shrink-0 group-hover:scale-110 transition-transform duration-300">
+                  <Megaphone className="w-6 h-6" />
+                </div>
+                <div>
+                  <h3 className="text-base font-bold text-navy-900 mb-1">Performance Paid Ads</h3>
+                  <p className="text-sm text-gray-600 leading-relaxed">High-ROI Meta, Google, GPT & LinkedIn ad campaigns.</p>
+                </div>
               </div>
-              <div>
-                <h3 className="text-base font-bold text-navy-900 mb-1">Performance Paid Ads</h3>
-                <p className="text-sm text-gray-600 leading-relaxed">High-ROI Meta, Google, GPT & LinkedIn ad campaigns.</p>
-              </div>
-            </div>
+            </FadeIn>
 
-            <div className="flex items-start space-x-4">
-              <div className="w-12 h-12 rounded-sm bg-purple-50 border border-purple-100 flex items-center justify-center text-purple-700 flex-shrink-0">
-                <Share2 className="w-6 h-6" />
+            <FadeIn delay={0.19}>
+              <div className="flex items-start space-x-4 p-3 rounded-sm hover:bg-white hover:shadow-sm transition-all duration-300 group">
+                <div className="w-12 h-12 rounded-sm bg-purple-50 border border-purple-100 flex items-center justify-center text-purple-700 flex-shrink-0 group-hover:scale-110 transition-transform duration-300">
+                  <Share2 className="w-6 h-6" />
+                </div>
+                <div>
+                  <h3 className="text-base font-bold text-navy-900 mb-1">Social Media & Branding</h3>
+                  <p className="text-sm text-gray-600 leading-relaxed">End-to-end channel handling & iconic visual identity.</p>
+                </div>
               </div>
-              <div>
-                <h3 className="text-base font-bold text-navy-900 mb-1">Social Media & Branding</h3>
-                <p className="text-sm text-gray-600 leading-relaxed">End-to-end channel handling & iconic visual identity.</p>
-              </div>
-            </div>
+            </FadeIn>
 
-            <div className="flex items-start space-x-4">
-              <div className="w-12 h-12 rounded-sm bg-green-50 border border-green-100 flex items-center justify-center text-green-700 flex-shrink-0">
-                <TrendingUp className="w-6 h-6" />
+            <FadeIn delay={0.26}>
+              <div className="flex items-start space-x-4 p-3 rounded-sm hover:bg-white hover:shadow-sm transition-all duration-300 group">
+                <div className="w-12 h-12 rounded-sm bg-green-50 border border-green-100 flex items-center justify-center text-green-700 flex-shrink-0 group-hover:scale-110 transition-transform duration-300">
+                  <TrendingUp className="w-6 h-6" />
+                </div>
+                <div>
+                  <h3 className="text-base font-bold text-navy-900 mb-1">Commercial Growth</h3>
+                  <p className="text-sm text-gray-600 leading-relaxed">CAPI attribution, server tracking & measurable ROAS.</p>
+                </div>
               </div>
-              <div>
-                <h3 className="text-base font-bold text-navy-900 mb-1">Commercial Growth</h3>
-                <p className="text-sm text-gray-600 leading-relaxed">CAPI attribution, server tracking & measurable ROAS.</p>
-              </div>
-            </div>
+            </FadeIn>
           </div>
         </div>
       </section>
@@ -355,7 +517,8 @@ const Home = () => {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {/* Product 1: LinkSync */}
-            <div className="bg-white border border-gray-200 rounded-sm overflow-hidden flex flex-col justify-between hover:border-emerald-600 transition-colors shadow-xs group">
+            <FadeIn delay={0.05}>
+            <div className="bg-white border border-gray-200 rounded-sm overflow-hidden flex flex-col justify-between h-full hover:border-emerald-600 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-lg shadow-xs group">
               <div>
                 <div className="relative aspect-[16/10] bg-gray-100 border-b border-gray-200 overflow-hidden">
                   <img 
@@ -404,9 +567,11 @@ const Home = () => {
                 </div>
               </div>
             </div>
+            </FadeIn>
 
             {/* Product 2: BillNow / DG Bill */}
-            <div className="bg-white border border-gray-200 rounded-sm overflow-hidden flex flex-col justify-between hover:border-emerald-600 transition-colors shadow-xs group">
+            <FadeIn delay={0.12}>
+            <div className="bg-white border border-gray-200 rounded-sm overflow-hidden flex flex-col justify-between h-full hover:border-emerald-600 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-lg shadow-xs group">
               <div>
                 <div className="relative aspect-[16/10] bg-gray-100 border-b border-gray-200 overflow-hidden">
                   <img 
@@ -437,9 +602,11 @@ const Home = () => {
                 </div>
               </div>
             </div>
+            </FadeIn>
 
             {/* Product 3: DG Staff */}
-            <div className="bg-white border border-gray-200 rounded-sm overflow-hidden flex flex-col justify-between hover:border-emerald-600 transition-colors shadow-xs group">
+            <FadeIn delay={0.19}>
+            <div className="bg-white border border-gray-200 rounded-sm overflow-hidden flex flex-col justify-between h-full hover:border-emerald-600 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-lg shadow-xs group">
               <div>
                 <div className="relative aspect-[16/10] bg-gray-100 border-b border-gray-200 overflow-hidden">
                   <img 
@@ -470,9 +637,11 @@ const Home = () => {
                 </div>
               </div>
             </div>
+            </FadeIn>
 
             {/* Product 4: Zylinn AI */}
-            <div className="bg-white border border-gray-200 rounded-sm overflow-hidden flex flex-col justify-between hover:border-emerald-600 transition-colors shadow-xs group">
+            <FadeIn delay={0.26}>
+            <div className="bg-white border border-gray-200 rounded-sm overflow-hidden flex flex-col justify-between h-full hover:border-emerald-600 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-lg shadow-xs group">
               <div>
                 <div className="relative aspect-[16/10] bg-gray-100 border-b border-gray-200 overflow-hidden">
                   <img 
@@ -503,6 +672,7 @@ const Home = () => {
                 </div>
               </div>
             </div>
+            </FadeIn>
           </div>
         </div>
       </section>
@@ -526,9 +696,10 @@ const Home = () => {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {/* Service 1: Business Websites & E-Commerce */}
-            <div className="bg-gray-50 border border-gray-200 rounded-sm p-8 hover:border-accent-500 transition-colors flex flex-col justify-between">
+            <FadeIn delay={0.05}>
+            <div className="bg-gray-50 border border-gray-200 rounded-sm p-8 h-full hover:border-accent-500 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-md flex flex-col justify-between group">
               <div>
-                <Globe className="w-8 h-8 text-navy-900 mb-5" />
+                <Globe className="w-8 h-8 text-navy-900 mb-5 group-hover:text-accent-500 transition-colors" />
                 <h3 className="text-xl font-bold text-navy-900 mb-3">Business Websites & E-Commerce</h3>
                 <p className="text-gray-600 text-sm leading-relaxed mb-5">
                   Fast, responsive corporate websites and online storefronts engineered to communicate value clearly, rank organically, and convert qualified prospects.
@@ -543,11 +714,13 @@ const Home = () => {
                 Learn more <ArrowRight className="w-3.5 h-3.5 ml-1" />
               </Link>
             </div>
+            </FadeIn>
 
             {/* Service 2: Custom Web Applications & SaaS */}
-            <div className="bg-gray-50 border border-gray-200 rounded-sm p-8 hover:border-accent-500 transition-colors flex flex-col justify-between">
+            <FadeIn delay={0.1}>
+            <div className="bg-gray-50 border border-gray-200 rounded-sm p-8 h-full hover:border-accent-500 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-md flex flex-col justify-between group">
               <div>
-                <Code className="w-8 h-8 text-navy-900 mb-5" />
+                <Code className="w-8 h-8 text-navy-900 mb-5 group-hover:text-accent-500 transition-colors" />
                 <h3 className="text-xl font-bold text-navy-900 mb-3">Custom Web Apps & SaaS</h3>
                 <p className="text-gray-600 text-sm leading-relaxed mb-5">
                   Bespoke interactive software tailored to unique operational workflows, replacing rigid off-the-shelf templates and fragmented spreadsheets.
@@ -562,11 +735,13 @@ const Home = () => {
                 Learn more <ArrowRight className="w-3.5 h-3.5 ml-1" />
               </Link>
             </div>
+            </FadeIn>
 
             {/* Service 3: APIs, Cloud & Practical AI */}
-            <div className="bg-gray-50 border border-gray-200 rounded-sm p-8 hover:border-accent-500 transition-colors flex flex-col justify-between">
+            <FadeIn delay={0.15}>
+            <div className="bg-gray-50 border border-gray-200 rounded-sm p-8 h-full hover:border-accent-500 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-md flex flex-col justify-between group">
               <div>
-                <Bot className="w-8 h-8 text-navy-900 mb-5" />
+                <Bot className="w-8 h-8 text-navy-900 mb-5 group-hover:text-accent-500 transition-colors" />
                 <h3 className="text-xl font-bold text-navy-900 mb-3">APIs, Cloud & Practical AI</h3>
                 <p className="text-gray-600 text-sm leading-relaxed mb-5">
                   Connecting external systems with custom backend APIs, plus pragmatic AI capabilities such as intelligent document parsing and automated triage.
@@ -581,11 +756,13 @@ const Home = () => {
                 Learn more <ArrowRight className="w-3.5 h-3.5 ml-1" />
               </Link>
             </div>
+            </FadeIn>
 
             {/* Service 4: Meta & Google Ads (Performance PPC) */}
-            <div className="bg-white border-2 border-accent-500/40 hover:border-accent-500 rounded-sm p-8 transition-colors flex flex-col justify-between shadow-xs">
+            <FadeIn delay={0.2}>
+            <div className="bg-white border-2 border-accent-500/40 hover:border-accent-500 rounded-sm p-8 h-full transition-all duration-300 hover:-translate-y-1.5 hover:shadow-md flex flex-col justify-between shadow-xs group">
               <div>
-                <Megaphone className="w-8 h-8 text-accent-500 mb-5" />
+                <Megaphone className="w-8 h-8 text-accent-500 mb-5 group-hover:scale-110 transition-transform" />
                 <div className="flex items-center gap-2 mb-1">
                   <h3 className="text-xl font-bold text-navy-900">Meta & Google Ads</h3>
                   <span className="text-[10px] uppercase font-bold bg-accent-500 text-white px-2 py-0.5 rounded-sm">High ROAS</span>
@@ -603,11 +780,13 @@ const Home = () => {
                 Explore Paid Ads <ArrowRight className="w-3.5 h-3.5 ml-1" />
               </Link>
             </div>
+            </FadeIn>
 
             {/* Service 5: GPT Ads & LinkedIn B2B Marketing */}
-            <div className="bg-white border-2 border-accent-500/40 hover:border-accent-500 rounded-sm p-8 transition-colors flex flex-col justify-between shadow-xs">
+            <FadeIn delay={0.25}>
+            <div className="bg-white border-2 border-accent-500/40 hover:border-accent-500 rounded-sm p-8 h-full transition-all duration-300 hover:-translate-y-1.5 hover:shadow-md flex flex-col justify-between shadow-xs group">
               <div>
-                <Target className="w-8 h-8 text-accent-500 mb-5" />
+                <Target className="w-8 h-8 text-accent-500 mb-5 group-hover:scale-110 transition-transform" />
                 <div className="flex items-center gap-2 mb-1">
                   <h3 className="text-xl font-bold text-navy-900">GPT Ads & LinkedIn B2B</h3>
                   <span className="text-[10px] uppercase font-bold bg-navy-900 text-white px-2 py-0.5 rounded-sm">Next-Gen</span>
@@ -625,11 +804,13 @@ const Home = () => {
                 Explore B2B & AI Ads <ArrowRight className="w-3.5 h-3.5 ml-1" />
               </Link>
             </div>
+            </FadeIn>
 
             {/* Service 6: Social Media Handling & Brand Identity */}
-            <div className="bg-white border-2 border-accent-500/40 hover:border-accent-500 rounded-sm p-8 transition-colors flex flex-col justify-between shadow-xs">
+            <FadeIn delay={0.3}>
+            <div className="bg-white border-2 border-accent-500/40 hover:border-accent-500 rounded-sm p-8 h-full transition-all duration-300 hover:-translate-y-1.5 hover:shadow-md flex flex-col justify-between shadow-xs group">
               <div>
-                <Share2 className="w-8 h-8 text-accent-500 mb-5" />
+                <Share2 className="w-8 h-8 text-accent-500 mb-5 group-hover:scale-110 transition-transform" />
                 <div className="flex items-center gap-2 mb-1">
                   <h3 className="text-xl font-bold text-navy-900">Social Media & Branding</h3>
                   <span className="text-[10px] uppercase font-bold bg-accent-500 text-white px-2 py-0.5 rounded-sm">All-In-One</span>
@@ -647,6 +828,7 @@ const Home = () => {
                 Explore Social & Branding <ArrowRight className="w-3.5 h-3.5 ml-1" />
               </Link>
             </div>
+            </FadeIn>
           </div>
         </div>
       </section>
@@ -669,8 +851,9 @@ const Home = () => {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div className="bg-navy-800/80 border border-navy-700 p-8 rounded-sm">
-              <div className="w-12 h-12 rounded-sm bg-accent-600 text-white flex items-center justify-center font-bold text-lg mb-6">
+            <FadeIn delay={0.05}>
+            <div className="bg-navy-800/80 border border-navy-700 hover:border-accent-500/60 p-8 rounded-sm h-full transition-all duration-300 hover:-translate-y-1.5 group">
+              <div className="w-12 h-12 rounded-sm bg-accent-600 text-white flex items-center justify-center font-bold text-lg mb-6 group-hover:scale-110 transition-transform duration-300 shadow-md">
                 01
               </div>
               <h3 className="text-xl font-bold mb-3 text-white">Understand & Scope</h3>
@@ -679,9 +862,11 @@ const Home = () => {
               </p>
               <div className="text-xs text-accent-400 font-medium">Deliverable: Architecture & Scope Document</div>
             </div>
+            </FadeIn>
 
-            <div className="bg-navy-800/80 border border-navy-700 p-8 rounded-sm">
-              <div className="w-12 h-12 rounded-sm bg-accent-600 text-white flex items-center justify-center font-bold text-lg mb-6">
+            <FadeIn delay={0.15}>
+            <div className="bg-navy-800/80 border border-navy-700 hover:border-accent-500/60 p-8 rounded-sm h-full transition-all duration-300 hover:-translate-y-1.5 group">
+              <div className="w-12 h-12 rounded-sm bg-accent-600 text-white flex items-center justify-center font-bold text-lg mb-6 group-hover:scale-110 transition-transform duration-300 shadow-md">
                 02
               </div>
               <h3 className="text-xl font-bold mb-3 text-white">Build & Iterate</h3>
@@ -690,9 +875,11 @@ const Home = () => {
               </p>
               <div className="text-xs text-accent-400 font-medium">Deliverable: Bi-weekly demos & staging builds</div>
             </div>
+            </FadeIn>
 
-            <div className="bg-navy-800/80 border border-navy-700 p-8 rounded-sm">
-              <div className="w-12 h-12 rounded-sm bg-accent-600 text-white flex items-center justify-center font-bold text-lg mb-6">
+            <FadeIn delay={0.25}>
+            <div className="bg-navy-800/80 border border-navy-700 hover:border-accent-500/60 p-8 rounded-sm h-full transition-all duration-300 hover:-translate-y-1.5 group">
+              <div className="w-12 h-12 rounded-sm bg-accent-600 text-white flex items-center justify-center font-bold text-lg mb-6 group-hover:scale-110 transition-transform duration-300 shadow-md">
                 03
               </div>
               <h3 className="text-xl font-bold mb-3 text-white">Deliver & Support</h3>
@@ -701,6 +888,7 @@ const Home = () => {
               </p>
               <div className="text-xs text-accent-400 font-medium">Deliverable: Full code repo & operational guide</div>
             </div>
+            </FadeIn>
           </div>
         </div>
       </section>
@@ -723,53 +911,65 @@ const Home = () => {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            <div className="border border-gray-200 rounded-sm p-6 hover:border-gray-400 transition-colors">
-              <Users className="w-7 h-7 text-navy-900 mb-4" />
+            <FadeIn delay={0.05}>
+            <div className="border border-gray-200 rounded-sm p-6 h-full hover:border-accent-500/60 hover:-translate-y-1 hover:shadow-sm transition-all duration-300 group">
+              <Users className="w-7 h-7 text-navy-900 mb-4 group-hover:text-accent-500 transition-colors" />
               <h3 className="text-lg font-bold text-navy-900 mb-2">Direct Access to Engineers</h3>
               <p className="text-sm text-gray-600 leading-relaxed">
                 You work directly with the developers writing your code. No non-technical account handlers or lost context between design and implementation.
               </p>
             </div>
+            </FadeIn>
 
-            <div className="border border-gray-200 rounded-sm p-6 hover:border-gray-400 transition-colors">
-              <Cpu className="w-7 h-7 text-navy-900 mb-4" />
+            <FadeIn delay={0.1}>
+            <div className="border border-gray-200 rounded-sm p-6 h-full hover:border-accent-500/60 hover:-translate-y-1 hover:shadow-sm transition-all duration-300 group">
+              <Cpu className="w-7 h-7 text-navy-900 mb-4 group-hover:text-accent-500 transition-colors" />
               <h3 className="text-lg font-bold text-navy-900 mb-2">Pragmatic Architecture</h3>
               <p className="text-sm text-gray-600 leading-relaxed">
                 We select proven, modern stacks suited to your budget and growth stage. We never introduce unnecessary complexity or fragile microservice bloat.
               </p>
             </div>
+            </FadeIn>
 
-            <div className="border border-gray-200 rounded-sm p-6 hover:border-gray-400 transition-colors">
-              <Shield className="w-7 h-7 text-navy-900 mb-4" />
+            <FadeIn delay={0.15}>
+            <div className="border border-gray-200 rounded-sm p-6 h-full hover:border-accent-500/60 hover:-translate-y-1 hover:shadow-sm transition-all duration-300 group">
+              <Shield className="w-7 h-7 text-navy-900 mb-4 group-hover:text-accent-500 transition-colors" />
               <h3 className="text-lg font-bold text-navy-900 mb-2">Full IP Ownership</h3>
               <p className="text-sm text-gray-600 leading-relaxed">
                 You own 100% of all custom source code, documentation, and digital assets. No vendor lock-in, proprietary licensing, or hidden dependencies.
               </p>
             </div>
+            </FadeIn>
 
-            <div className="border border-gray-200 rounded-sm p-6 hover:border-gray-400 transition-colors">
-              <MessageSquare className="w-7 h-7 text-navy-900 mb-4" />
+            <FadeIn delay={0.2}>
+            <div className="border border-gray-200 rounded-sm p-6 h-full hover:border-accent-500/60 hover:-translate-y-1 hover:shadow-sm transition-all duration-300 group">
+              <MessageSquare className="w-7 h-7 text-navy-900 mb-4 group-hover:text-accent-500 transition-colors" />
               <h3 className="text-lg font-bold text-navy-900 mb-2">Honest Communication</h3>
               <p className="text-sm text-gray-600 leading-relaxed">
                 If a feature is technically unfeasible or adds unnecessary expense, we tell you early. We focus on pragmatic business ROI rather than billing hours.
               </p>
             </div>
+            </FadeIn>
 
-            <div className="border border-gray-200 rounded-sm p-6 hover:border-gray-400 transition-colors">
-              <CheckCircle2 className="w-7 h-7 text-navy-900 mb-4" />
+            <FadeIn delay={0.25}>
+            <div className="border border-gray-200 rounded-sm p-6 h-full hover:border-accent-500/60 hover:-translate-y-1 hover:shadow-sm transition-all duration-300 group">
+              <CheckCircle2 className="w-7 h-7 text-navy-900 mb-4 group-hover:text-accent-500 transition-colors" />
               <h3 className="text-lg font-bold text-navy-900 mb-2">Disciplined Delivery</h3>
               <p className="text-sm text-gray-600 leading-relaxed">
                 Agreed milestone deadlines, predictable sprint schedules, and written acceptance criteria guarantee that projects finish on scope and on budget.
               </p>
             </div>
+            </FadeIn>
 
-            <div className="border border-gray-200 rounded-sm p-6 hover:border-gray-400 transition-colors">
-              <Clock className="w-7 h-7 text-navy-900 mb-4" />
+            <FadeIn delay={0.3}>
+            <div className="border border-gray-200 rounded-sm p-6 h-full hover:border-accent-500/60 hover:-translate-y-1 hover:shadow-sm transition-all duration-300 group">
+              <Clock className="w-7 h-7 text-navy-900 mb-4 group-hover:text-accent-500 transition-colors" />
               <h3 className="text-lg font-bold text-navy-900 mb-2">International Overlap</h3>
               <p className="text-sm text-gray-600 leading-relaxed">
                 Operating out of India, we provide convenient timezone overlap with the UK/Europe (3.5–4.5 hours), the UAE/Middle East (5 hours), and Australia.
               </p>
             </div>
+            </FadeIn>
           </div>
         </div>
       </section>
@@ -780,6 +980,7 @@ const Home = () => {
       <section className="py-20 bg-gray-50 border-b border-gray-200">
         <div className="container mx-auto px-4 max-w-5xl">
           {/* Verified Testimonial */}
+          <FadeIn>
           <div className="bg-navy-900 text-white p-8 md:p-12 rounded-sm border-l-4 border-accent-500 shadow-md mb-16">
             <span className="text-xs font-bold text-accent-400 uppercase tracking-widest block mb-4">
               Verified Client Feedback
@@ -802,6 +1003,7 @@ const Home = () => {
               </a>
             </div>
           </div>
+          </FadeIn>
 
           {/* Client Logos (Verified only: Purple Squad, GAD Growths, Organivaa - No DG Bill/BillNow) */}
           <div className="text-center">
@@ -883,10 +1085,12 @@ const Home = () => {
                 a: 'Every delivery concludes with documentation and a recorded handover session. We offer optional ongoing maintenance agreements covering security updates, bug fixes, and incremental feature additions.' 
               }
             ].map((faq, i) => (
-              <div key={i} className="bg-gray-50 border border-gray-200 rounded-sm p-6 hover:border-gray-300 transition-colors">
+              <FadeIn key={i} delay={i * 0.06}>
+              <div className="bg-gray-50 border border-gray-200 rounded-sm p-6 hover:border-gray-300 hover:border-l-4 hover:border-l-accent-500 transition-all duration-200">
                 <h3 className="text-lg font-bold text-navy-900 mb-2">{faq.q}</h3>
                 <p className="text-gray-600 text-sm leading-relaxed">{faq.a}</p>
               </div>
+              </FadeIn>
             ))}
           </div>
         </div>
@@ -895,8 +1099,14 @@ const Home = () => {
       {/* =========================================================================
           SECTION 10: FINAL CONVERSION CTA
           ========================================================================= */}
-      <section className="py-20 bg-navy-900 text-white">
-        <div className="container mx-auto px-4 max-w-4xl text-center">
+      <section className="py-20 bg-navy-900 text-white relative overflow-hidden">
+        <motion.div
+          animate={{ scale: [1, 1.15, 1], opacity: [0.35, 0.6, 0.35] }}
+          transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut' }}
+          className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[520px] h-[320px] bg-gradient-to-r from-[#FF8F1C]/15 to-[#FD4A00]/10 rounded-full blur-3xl pointer-events-none"
+        />
+        <div className="container mx-auto px-4 max-w-4xl text-center relative z-10">
+          <FadeIn>
           <h2 className="text-3xl md:text-4xl font-heading font-semibold mb-4 tracking-tight">
             Ready to Build or Upgrade Your Digital Solution?
           </h2>
@@ -906,9 +1116,9 @@ const Home = () => {
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link 
               to="/contact" 
-              className="btn btn-primary text-base px-8 py-4 font-semibold shadow-lg inline-flex items-center justify-center"
+              className="btn btn-primary text-base px-8 py-4 font-semibold shadow-lg inline-flex items-center justify-center group"
             >
-              Discuss Your Project <ArrowRight className="w-5 h-5 ml-2" />
+              Discuss Your Project <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
             </Link>
             <a 
               href="mailto:support@dgtechnix.com" 
@@ -920,6 +1130,11 @@ const Home = () => {
           <div className="mt-8 text-xs text-gray-400">
             Direct email: <a href="mailto:support@dgtechnix.com" className="text-accent-400 underline">support@dgtechnix.com</a> • Typical proposal turnaround: 24–48 hours
           </div>
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+            <span className="text-xs font-semibold uppercase tracking-widest text-gray-400">Connect with us:</span>
+            <SocialLinks variant="pills" />
+          </div>
+          </FadeIn>
         </div>
       </section>
     </>

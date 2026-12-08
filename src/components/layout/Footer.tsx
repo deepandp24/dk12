@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { Globe, ArrowRight, Mail, MessageSquare } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { asset } from '../../lib/asset';
+import SocialLinks from '../ui/SocialLinks';
 
 const Footer = () => {
   const { i18n } = useTranslation();
@@ -26,11 +27,16 @@ const Footer = () => {
               Engineering solutions built around your business. We design and build custom software, web applications, and integrated backend systems with predictable execution.
             </p>
             
-            <div className="mb-6 space-y-1 text-sm text-gray-400">
+            <div className="mb-5 space-y-1 text-sm text-gray-400">
               <div>
                 <span className="text-gray-500">Email: </span>
                 <a href="mailto:support@dgtechnix.com" className="hover:text-accent-400 transition-colors">support@dgtechnix.com</a>
               </div>
+            </div>
+
+            <div className="mb-6">
+              <p className="text-[11px] font-bold uppercase tracking-widest text-gray-400 mb-2.5">Follow Us</p>
+              <SocialLinks variant="pills" />
             </div>
 
             <div>
@@ -98,6 +104,7 @@ const Footer = () => {
           <div>
             <h4 className="text-base font-bold mb-6 text-white font-heading">Connect</h4>
             <div className="flex flex-col space-y-3 text-sm">
+              <SocialLinks variant="list" />
               <a 
                 href="https://www.linkedin.com/company/dg-technix" 
                 target="_blank" 

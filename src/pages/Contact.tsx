@@ -5,6 +5,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { Loader2, CheckCircle2, ArrowRight, AlertCircle, Mail, MessageSquare } from 'lucide-react';
 import emailjs from '@emailjs/browser';
+import SocialLinks from '../components/ui/SocialLinks';
 
 const contactSchema = z.object({
   name: z.string().min(2, { message: 'Full name is required (min 2 characters)' }),
@@ -137,9 +138,13 @@ const Contact = () => {
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-heading font-medium mb-6 leading-tight">
             Tell us about your project.
           </h1>
-          <p className="text-lg md:text-xl text-gray-300 font-light max-w-2xl leading-relaxed">
+          <p className="text-lg md:text-xl text-gray-300 font-light max-w-2xl leading-relaxed mb-8">
             We design, develop, and deploy custom software and web applications for businesses that need dependable execution. Share your objectives, and we will arrange a technical scoping discussion.
           </p>
+          <div className="flex flex-wrap items-center gap-3">
+            <span className="text-xs font-bold uppercase tracking-widest text-gray-400">Connect:</span>
+            <SocialLinks variant="pills" />
+          </div>
         </div>
       </section>
 

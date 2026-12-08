@@ -33,7 +33,7 @@ const FadeIn: React.FC<FadeInProps> = ({
         x: 0, 
         y: 0 
       }}
-      viewport={{ once: true, margin: "-5%" }}
+      viewport={{ once: true, amount: 0.08 }}
       transition={{ 
         duration: 0.4, 
         delay: delay,
