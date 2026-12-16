@@ -6,6 +6,12 @@ import { z } from 'zod';
 import { Loader2, CheckCircle2, ArrowRight, AlertCircle, Mail, MessageSquare } from 'lucide-react';
 import emailjs from '@emailjs/browser';
 import SocialLinks from '../components/ui/SocialLinks';
+import WhatsAppIcon from '../components/ui/WhatsAppIcon';
+import {
+  WHATSAPP_DISPLAY,
+  buildProjectWhatsAppMessage,
+  buildWhatsAppUrl,
+} from '../lib/whatsapp';
 
 const contactSchema = z.object({
   name: z.string().min(2, { message: 'Full name is required (min 2 characters)' }),
@@ -31,7 +37,6 @@ const Contact = () => {
     handleSubmit,
     reset,
     watch,
-    getValues,
     formState: { errors },
   } = useForm<ContactFormValues>({
     resolver: zodResolver(contactSchema),
@@ -111,13 +116,15 @@ const Contact = () => {
 
   const projectOptions = [
     'Web Application', 'Custom Business Software', 'Backend & API Integration', 
-    'Cloud Architecture', 'Mobile Application', 'Dedicated Engineering Team'
+    'Cloud Architecture', 'Mobile Application', 'WhatsApp Business Automation',
+    'Digital Marketing & Ads', 'Dedicated Engineering Team'
   ];
 
-  const currentValues = getValues();
-  const directMailtoHref = `mailto:support@dgtechnix.com?subject=Project%20Enquiry%20from%20${encodeURIComponent(currentValues.name || 'Website%20Visitor')}&body=${encodeURIComponent(
-    `Name: ${currentValues.name || ''}\nEmail: ${currentValues.workEmail || ''}\nCompany: ${currentValues.company || ''}\nCountry: ${currentValues.country || ''}\nRequirements: ${currentValues.projectType?.join(', ') || ''}\nBudget: ${currentValues.budget || ''}\nTimeline: ${currentValues.timeline || ''}\n\nProject Details:\n${currentValues.message || ''}`
+  const watchedValues = watch();
+  const directMailtoHref = `mailto:support@dgtechnix.com?subject=Project%20Enquiry%20from%20${encodeURIComponent(watchedValues.name || 'Website%20Visitor')}&body=${encodeURIComponent(
+    `Name: ${watchedValues.name || ''}\nEmail: ${watchedValues.workEmail || ''}\nCompany: ${watchedValues.company || ''}\nCountry: ${watchedValues.country || ''}\nRequirements: ${watchedValues.projectType?.join(', ') || ''}\nBudget: ${watchedValues.budget || ''}\nTimeline: ${watchedValues.timeline || ''}\n\nProject Details:\n${watchedValues.message || ''}`
   )}`;
+  const whatsappEnquiryHref = buildWhatsAppUrl(buildProjectWhatsAppMessage(watchedValues));
 
   return (
     <>
@@ -161,12 +168,22 @@ const Contact = () => {
                     <div>
                       <h4 className="text-sm font-bold text-amber-900 mb-1">Direct Contact Recommended</h4>
                       <p className="text-sm text-amber-800 leading-relaxed mb-3">{errorMessage}</p>
-                      <a 
-                        href={directMailtoHref} 
-                        className="inline-flex items-center text-sm font-bold text-navy-900 bg-white border border-amber-300 px-3 py-1.5 rounded-sm hover:bg-amber-100 transition-colors"
-                      >
-                        <Mail className="w-4 h-4 mr-1.5 text-accent-600" /> Click to open email with your prefilled details
-                      </a>
+                      <div className="flex flex-wrap gap-2.5">
+                        <a 
+                          href={whatsappEnquiryHref}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center text-sm font-bold text-white bg-[#25D366] hover:bg-[#1EB956] px-3.5 py-1.5 rounded-sm transition-colors"
+                        >
+                          <WhatsAppIcon className="w-4 h-4 mr-1.5" /> Send via WhatsApp ({WHATSAPP_DISPLAY})
+                        </a>
+                        <a 
+                          href={directMailtoHref} 
+                          className="inline-flex items-center text-sm font-bold text-navy-900 bg-white border border-amber-300 px-3 py-1.5 rounded-sm hover:bg-amber-100 transition-colors"
+                        >
+                          <Mail className="w-4 h-4 mr-1.5 text-accent-600" /> Click to open email with your prefilled details
+                        </a>
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -328,23 +345,34 @@ const Contact = () => {
                   </div>
 
                   <div className="pt-4 border-t">
-                    <button
-                      type="submit"
-                      disabled={isSubmitting}
-                      className="w-full md:w-auto btn btn-primary flex items-center justify-center text-base px-8 py-4"
-                    >
-                      {isSubmitting ? (
-                        <>
-                          <Loader2 className="w-5 h-5 mr-2 animate-spin" />
-                          Submitting Enquiry...
-                        </>
-                      ) : (
-                        <>
-                          Submit Project Enquiry
-                          <ArrowRight className="w-5 h-5 ml-2" />
-                        </>
-                      )}
-                    </button>
+                    <div className="flex flex-col sm:flex-row gap-3">
+                      <button
+                        type="submit"
+                        disabled={isSubmitting}
+                        className="w-full sm:w-auto btn btn-primary flex items-center justify-center text-base px-8 py-4"
+                      >
+                        {isSubmitting ? (
+                          <>
+                            <Loader2 className="w-5 h-5 mr-2 animate-spin" />
+                            Submitting Enquiry...
+                          </>
+                        ) : (
+                          <>
+                            Submit Project Enquiry
+                            <ArrowRight className="w-5 h-5 ml-2" />
+                          </>
+                        )}
+                      </button>
+                      <a
+                        href={whatsappEnquiryHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="w-full sm:w-auto inline-flex items-center justify-center px-7 py-4 rounded-sm bg-[#25D366] hover:bg-[#1EB956] text-white font-semibold text-base shadow-sm transition-colors"
+                      >
+                        <WhatsAppIcon className="w-5 h-5 mr-2" />
+                        Send via WhatsApp
+                      </a>
+                    </div>
                     <p className="text-xs text-gray-500 mt-4">
                       We respect your privacy. Enquiries are treated confidentially and used solely to prepare our technical proposal.
                     </p>
@@ -356,7 +384,25 @@ const Contact = () => {
           </div>
           
           {/* Alternative Direct Channels */}
-          <div className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="bg-white p-6 rounded-sm border border-gray-200 flex items-start shadow-sm">
+              <div className="w-12 h-12 rounded-sm bg-emerald-50 text-[#25D366] flex items-center justify-center mr-4 flex-shrink-0 border border-emerald-200">
+                <WhatsAppIcon className="w-6 h-6" />
+              </div>
+              <div>
+                <h4 className="font-bold text-navy-900 mb-1">WhatsApp Instant Enquiry</h4>
+                <p className="text-xs text-gray-600 mb-3 leading-relaxed">Automated routing & quick scoping via WhatsApp ({WHATSAPP_DISPLAY}).</p>
+                <a 
+                  href={whatsappEnquiryHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-emerald-700 font-semibold text-sm hover:underline"
+                >
+                  Chat on WhatsApp &rarr;
+                </a>
+              </div>
+            </div>
+
             <div className="bg-white p-6 rounded-sm border border-gray-200 flex items-start shadow-sm">
               <div className="w-12 h-12 rounded-sm bg-blue-50 text-blue-600 flex items-center justify-center mr-4 flex-shrink-0 border border-blue-100">
                 <Mail className="w-6 h-6" />

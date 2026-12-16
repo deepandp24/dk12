@@ -28,10 +28,13 @@ import {
 import { Link } from 'react-router-dom';
 import FadeIn from '../components/ui/FadeIn';
 import SocialLinks from '../components/ui/SocialLinks';
+import WhatsAppIcon from '../components/ui/WhatsAppIcon';
+import { WHATSAPP_DISPLAY, buildWhatsAppUrl } from '../lib/whatsapp';
 import { asset } from '../lib/asset';
 
 const MARQUEE_ITEMS = [
   'Custom Web Apps & SaaS',
+  'WhatsApp Business Automation',
   'Meta & Google Ads',
   'GPT & LinkedIn ABM',
   'Social Media Handling',
@@ -1120,6 +1123,15 @@ const Home = () => {
             >
               Discuss Your Project <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
             </Link>
+            <a
+              href={buildWhatsAppUrl("Hi DG Technix, I'd like to discuss a new project or WhatsApp automation.")}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-base px-8 py-4 font-semibold inline-flex items-center justify-center rounded-sm bg-[#25D366] hover:bg-[#1EB956] text-white shadow-lg transition-colors"
+            >
+              <WhatsAppIcon className="w-5 h-5 mr-2" />
+              WhatsApp Enquiry
+            </a>
             <a 
               href="mailto:support@dgtechnix.com" 
               className="btn btn-secondary text-base px-8 py-4 font-semibold inline-flex items-center justify-center"
@@ -1128,7 +1140,7 @@ const Home = () => {
             </a>
           </div>
           <div className="mt-8 text-xs text-gray-400">
-            Direct email: <a href="mailto:support@dgtechnix.com" className="text-accent-400 underline">support@dgtechnix.com</a> • Typical proposal turnaround: 24–48 hours
+            WhatsApp: <a href={buildWhatsAppUrl("Hi DG Technix, I have an enquiry.")} target="_blank" rel="noopener noreferrer" className="text-[#25D366] underline">{WHATSAPP_DISPLAY}</a> • Direct email: <a href="mailto:support@dgtechnix.com" className="text-accent-400 underline">support@dgtechnix.com</a> • Typical proposal turnaround: 24–48 hours
           </div>
           <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
             <span className="text-xs font-semibold uppercase tracking-widest text-gray-400">Connect with us:</span>

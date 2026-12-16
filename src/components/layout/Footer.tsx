@@ -4,6 +4,8 @@ import { Globe, ArrowRight, Mail, MessageSquare } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { asset } from '../../lib/asset';
 import SocialLinks from '../ui/SocialLinks';
+import WhatsAppIcon from '../ui/WhatsAppIcon';
+import { WHATSAPP_DISPLAY, buildWhatsAppUrl } from '../../lib/whatsapp';
 
 const Footer = () => {
   const { i18n } = useTranslation();
@@ -27,10 +29,22 @@ const Footer = () => {
               Engineering solutions built around your business. We design and build custom software, web applications, and integrated backend systems with predictable execution.
             </p>
             
-            <div className="mb-5 space-y-1 text-sm text-gray-400">
+            <div className="mb-5 space-y-1.5 text-sm text-gray-400">
               <div>
                 <span className="text-gray-500">Email: </span>
                 <a href="mailto:support@dgtechnix.com" className="hover:text-accent-400 transition-colors">support@dgtechnix.com</a>
+              </div>
+              <div>
+                <span className="text-gray-500">WhatsApp: </span>
+                <a
+                  href={buildWhatsAppUrl("Hi DG Technix, I'd like to make a project enquiry.")}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-[#25D366] transition-colors inline-flex items-center gap-1.5 font-medium text-gray-300"
+                >
+                  <WhatsAppIcon className="w-3.5 h-3.5 text-[#25D366]" />
+                  {WHATSAPP_DISPLAY}
+                </a>
               </div>
             </div>
 
@@ -104,6 +118,17 @@ const Footer = () => {
           <div>
             <h4 className="text-base font-bold mb-6 text-white font-heading">Connect</h4>
             <div className="flex flex-col space-y-3 text-sm">
+              <a
+                href={buildWhatsAppUrl("Hi DG Technix, I'd like to make an enquiry.")}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2.5 text-gray-300 hover:text-[#25D366] transition-colors group"
+              >
+                <span className="w-7 h-7 rounded-sm bg-[#25D366] flex items-center justify-center text-white shadow-xs">
+                  <WhatsAppIcon className="w-4 h-4" />
+                </span>
+                <span>WhatsApp Enquiry</span>
+              </a>
               <SocialLinks variant="list" />
               <a 
                 href="https://www.linkedin.com/company/dg-technix" 

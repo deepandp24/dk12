@@ -11,6 +11,7 @@ const CookieBanner = () => {
   const acceptCookies = () => {
     localStorage.setItem('cookie-consent', 'true');
     setIsVisible(false);
+    window.dispatchEvent(new Event('cookie-consent-accepted'));
   };
 
   return (
