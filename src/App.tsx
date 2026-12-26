@@ -31,7 +31,14 @@ import Australia from './pages/regions/Australia';
 const ScrollToTop = () => {
   const { pathname } = useLocation();
   useEffect(() => {
+    if (document.activeElement instanceof HTMLElement) {
+      document.activeElement.blur();
+    }
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    const rafId = requestAnimationFrame(() => {
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    });
+    return () => cancelAnimationFrame(rafId);
   }, [pathname]);
   return null;
 };
