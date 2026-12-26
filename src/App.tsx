@@ -1,5 +1,5 @@
-import React from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import React, { useEffect } from 'react';
+import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import { HelmetProvider } from 'react-helmet-async';
 import Layout from './components/layout/Layout';
 import Home from './pages/Home';
@@ -28,6 +28,14 @@ import Europe from './pages/regions/Europe';
 import MiddleEast from './pages/regions/MiddleEast';
 import Australia from './pages/regions/Australia';
 
+const ScrollToTop = () => {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+  }, [pathname]);
+  return null;
+};
+
 function App() {
   const basename = typeof window !== 'undefined' && window.location.pathname.startsWith('/dk12')
     ? '/dk12'
@@ -36,6 +44,7 @@ function App() {
   return (
     <HelmetProvider>
       <Router basename={basename}>
+        <ScrollToTop />
         <Layout>
           <Routes>
             <Route path="/" element={<Home />} />

@@ -199,14 +199,14 @@ const Footer = () => {
         </div>
 
         {/* Bottom Bar with Accent Divider + Back to Top */}
-        <div className="pt-8 border-t border-accent-500/40 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-gray-400">
+        <div className="pt-8 border-t border-accent-500/40 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-gray-400 md:pr-56">
           <div className="flex flex-wrap items-center gap-5">
             <Link to="/privacy-policy" className="hover:text-accent-400 transition-colors">Privacy Policy</Link>
             <Link to="/terms-of-service" className="hover:text-accent-400 transition-colors">Terms of Service</Link>
             <Link to="/cookie-policy" className="hover:text-accent-400 transition-colors">Cookie Policy</Link>
           </div>
 
-          <p className="text-accent-400 font-medium">
+          <p className="text-accent-400 font-medium text-center">
             &copy; {new Date().getFullYear()} DG Technix. All rights reserved.
           </p>
 

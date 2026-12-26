@@ -208,7 +208,7 @@ const Home = () => {
               <span className="bg-gradient-to-b from-white to-neutral-300 bg-clip-text text-transparent">
                 SYSTEMS THAT{' '}
               </span>
-              <span className="inline-block min-w-[210px] sm:min-w-[260px] md:min-w-[330px] text-left align-bottom">
+              <span className="inline-block min-w-[210px] sm:min-w-[260px] md:min-w-[330px] text-center align-bottom">
                 <AnimatePresence mode="wait">
                   <motion.span
                     key={ROTATING_WORDS[wordIndex]}
