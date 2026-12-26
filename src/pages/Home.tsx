@@ -194,7 +194,7 @@ const Home = () => {
             <span>Digital &bull; Marketing &bull; Technology</span>
           </motion.div>
 
-          {/* Two-line Bold Display Headline with Rotating Blur/Fade Word */}
+          {/* Display Headline with Rotating Blur/Fade Word */}
           <motion.h1
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
@@ -204,24 +204,22 @@ const Home = () => {
             <span className="block bg-gradient-to-b from-white to-neutral-300 bg-clip-text text-transparent">
               ENGINEERING DIGITAL
             </span>
-            <span className="block mt-1">
-              <span className="bg-gradient-to-b from-white to-neutral-300 bg-clip-text text-transparent">
-                SYSTEMS THAT{' '}
-              </span>
-              <span className="inline-block min-w-[210px] sm:min-w-[260px] md:min-w-[330px] text-center align-bottom">
-                <AnimatePresence mode="wait">
-                  <motion.span
-                    key={ROTATING_WORDS[wordIndex]}
-                    initial={{ opacity: 0, y: 14, filter: 'blur(8px)' }}
-                    animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-                    exit={{ opacity: 0, y: -14, filter: 'blur(8px)' }}
-                    transition={{ duration: 0.38, ease: 'easeOut' }}
-                    className="inline-block text-[#FF7324]"
-                  >
-                    {ROTATING_WORDS[wordIndex]}
-                  </motion.span>
-                </AnimatePresence>
-              </span>
+            <span className="block bg-gradient-to-b from-white to-neutral-300 bg-clip-text text-transparent mt-1">
+              SYSTEMS THAT
+            </span>
+            <span className="block mt-1 min-h-[1.12em]">
+              <AnimatePresence mode="wait">
+                <motion.span
+                  key={ROTATING_WORDS[wordIndex]}
+                  initial={{ opacity: 0, y: 12, filter: 'blur(6px)' }}
+                  animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+                  exit={{ opacity: 0, y: -12, filter: 'blur(6px)' }}
+                  transition={{ duration: 0.26, ease: 'easeOut' }}
+                  className="inline-block text-[#FF7324]"
+                >
+                  {ROTATING_WORDS[wordIndex]}
+                </motion.span>
+              </AnimatePresence>
             </span>
           </motion.h1>
 
