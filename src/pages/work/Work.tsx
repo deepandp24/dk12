@@ -51,7 +51,7 @@ const Work = () => {
       </Helmet>
       
       {/* Header */}
-      <div className="bg-navy-900 text-white py-20 border-b-4 border-accent-500 relative overflow-hidden">
+      <div className="bg-navy-900 text-white pt-32 pb-20 border-b-4 border-accent-500 relative overflow-hidden">
         <div className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-1/4 w-[400px] h-[400px] bg-gradient-to-br from-[#FF8F1C]/15 to-[#FD4A00]/5 rounded-full blur-3xl pointer-events-none" />
         <div className="container mx-auto px-4 max-w-6xl relative z-10">
           <span className="text-accent-400 font-bold uppercase text-xs tracking-widest mb-3 block">Portfolio & Product Showcase</span>
